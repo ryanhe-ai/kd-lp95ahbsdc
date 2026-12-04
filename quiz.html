@@ -1,0 +1,432 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Holiday Quiz</title>
+<style>
+:root{--bg:#fff8e7;--card:#ffffff;--fg:#1d2b3a;--mut:#58697a;--a:#ff6b57;--b:#1b9aaa;--c:#ffc83d;--line:#e6d8b8;--ok:#2fb344}
+@media (prefers-color-scheme:dark){:root{--bg:#14202b;--card:#1d2f3f;--fg:#f4f7fa;--mut:#a9bccd;--a:#ff8a76;--b:#4fd1de;--c:#f0bf2c;--line:#33495c;--ok:#5bd270}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 60px}
+h1{font-size:34px;line-height:1.1;margin:18px 0 6px}h2{font-size:25px;margin:34px 0 4px}p{margin:6px 0}.mut{color:var(--mut)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--line)}
+.meter{height:16px;background:var(--line);border-radius:99px;overflow:hidden}.meter div{height:100%;width:0;background:var(--ok);border-radius:99px}
+.cnt{font-weight:700;font-size:14px;margin-top:4px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:10px 0;padding:12px}
+fieldset{min-width:0}legend{padding:0;width:100%}legend b{font-size:19px}legend small{display:block;color:var(--mut);font-size:14px}
+.big{font-size:34px;vertical-align:middle}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:8px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+label.face,label.opt,label.chip{display:block;position:relative;cursor:pointer}
+label input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+label span{display:block;text-align:center;border:3px solid var(--line);border-radius:14px;padding:8px 4px;background:var(--bg);min-height:62px}
+label.face em{display:block;font-style:normal;font-size:30px;line-height:1.1}label.face i{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--mut)}
+label.opt span{font-weight:700}label.opt em{display:block;font-style:normal;font-size:28px}
+label.chip span{text-align:left;padding:10px;font-weight:700;min-height:54px}label.chip em{font-style:normal;font-size:26px;margin-right:6px}
+label input:checked + span{border-color:var(--b);background:var(--c);color:#1d2b3a;transform:scale(1.04)}
+label.hate input:checked + span{border-color:var(--a);background:#ffd9d3;color:#1d2b3a}
+label input:focus + span{outline:3px solid var(--b)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.who span{font-size:24px;font-weight:800;padding:16px}
+input[type=text]{width:100%;font:inherit;padding:12px;border:3px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
+.tq{display:block;margin:12px 0 4px;font-weight:700}
+.go{display:block;width:100%;margin-top:26px;padding:18px;font:inherit;font-size:22px;font-weight:800;border:0;border-radius:18px;background:var(--a);color:#fff;cursor:pointer}
+.result{margin-top:20px;background:var(--card);border:3px solid var(--ok);border-radius:18px;padding:14px}
+textarea{width:100%;min-height:260px;font:14px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.btn{display:inline-block;padding:12px 16px;border-radius:12px;border:0;font:inherit;font-weight:800;color:#fff;background:var(--b);text-decoration:none;cursor:pointer}
+@media (max-width:420px){.faces{gap:5px}label.face em{font-size:26px}}
+</style></head><body><div class="wrap">
+<div class="top"><div class="meter"><div id="bar"></div></div><div class="cnt" id="cnt">Tap to start</div></div>
+<h1>🎉 Sydney Holiday Quiz</h1>
+<p>Help plan the best holiday ever! Your answers decide what we do. There are no wrong answers. 🌟</p>
+<p class="mut">How it works: tap a face for each thing. 🤩 = must do, 😊 = yes, 😐 = meh, 🙅 = no way. Grown-ups can help read.</p>
+<noscript><p><b>The progress bar and the send button need JavaScript. You can still tap your answers, then take a screenshot for Dad.</b></p></noscript>
+<form id="quiz" onsubmit="return false">
+<h2>👋 Who is playing?</h2><div class="who"><label class="opt"><input type="radio" name="who" value="Chloe"><span>Chloe</span></label><label class="opt"><input type="radio" name="who" value="Alex"><span>Alex</span></label></div>
+<h2>🎢 Round 1: Things we could DO</h2><p class="mut">How much do you want to do each one?</p>
+<fieldset class="q card" data-g="do" data-t="Ride the Manly ferry"><legend><span class="big">⛴️</span> <b>Ride the Manly ferry</b><small>A big boat across Sydney Harbour</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a0" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a0" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a0" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a0" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Swim at Bondi Beach"><legend><span class="big">🏖️</span> <b>Swim at Bondi Beach</b><small>Waves, sand and sandcastles</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a1" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a1" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a1" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a1" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Feed kangaroos at Featherdale"><legend><span class="big">🦘</span> <b>Feed kangaroos at Featherdale</b><small>They hop right up to you</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a2" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a2" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a2" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a2" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="See koalas and wombats"><legend><span class="big">🐨</span> <b>See koalas and wombats</b><small>Cuddly Aussie animals</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a3" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a3" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a3" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a3" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Flying fox and ropes at Treetops"><legend><span class="big">🧗</span> <b>Flying fox and ropes at Treetops</b><small>Zoom through the trees</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a4" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a4" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a4" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a4" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Walk across the Harbour Bridge"><legend><span class="big">🌉</span> <b>Walk across the Harbour Bridge</b><small>A giant bridge over the water</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a5" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a5" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a5" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a5" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Luna Park rides"><legend><span class="big">🎡</span> <b>Luna Park rides</b><small>Big Dipper and funfair fun</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a6" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a6" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a6" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a6" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Blue Mountains steep train and cable car"><legend><span class="big">🚂</span> <b>Blue Mountains steep train and cable car</b><small>The steepest train in the world</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a7" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a7" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a7" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a7" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Gundam shop and building a model"><legend><span class="big">🤖</span> <b>Gundam shop and building a model</b><small>Pick a kit and build it with Dad</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a8" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a8" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a8" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a8" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Australian Museum"><legend><span class="big">🦕</span> <b>Australian Museum</b><small>Dinosaurs, animals and science</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a9" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a9" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a9" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a9" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="9pm New Year fireworks"><legend><span class="big">🎆</span> <b>9pm New Year fireworks</b><small>Fireworks over the harbour</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a10" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a10" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a10" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a10" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Bake Christmas treats with Nainai"><legend><span class="big">🧁</span> <b>Bake Christmas treats with Nainai</b><small>Mix, bake and decorate</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a11" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a11" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a11" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a11" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Backyard water gun battle"><legend><span class="big">🔫</span> <b>Backyard water gun battle</b><small>Everybody gets soaked</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a12" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a12" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a12" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a12" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Giant supermarket mission"><legend><span class="big">🛒</span> <b>Giant supermarket mission</b><small>Woolworths is bigger than a market at home</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a13" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a13" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a13" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a13" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Christmas morning at home"><legend><span class="big">🎁</span> <b>Christmas morning at home</b><small>Presents and pancakes</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a14" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a14" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a14" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a14" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Time with Yeye and Nainai"><legend><span class="big">👴</span> <b>Time with Yeye and Nainai</b><small>Games, stories and snacks</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a15" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a15" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a15" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a15" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="do" data-t="Visit Auntie Liz"><legend><span class="big">👩</span> <b>Visit Auntie Liz</b><small>Hang out with a friend</small></legend><div class="faces">
+<label class="face"><input type="radio" name="a16" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="a16" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="a16" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="a16" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<h2>😋 Round 2: Things we could EAT</h2><p class="mut">How much do you want to eat each one?</p>
+<fieldset class="q card" data-g="eat" data-t="Pho"><legend><span class="big">🍜</span> <b>Pho</b><small>Beef noodle soup</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f0" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f0" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f0" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f0" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Bun bo Hue"><legend><span class="big">🌶️</span> <b>Bun bo Hue</b><small>Spicy noodle soup</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f1" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f1" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f1" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f1" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Banh mi"><legend><span class="big">🥖</span> <b>Banh mi</b><small>Viet bread rolls</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f2" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f2" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f2" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f2" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Kebabs"><legend><span class="big">🌯</span> <b>Kebabs</b><small>Meat wrapped in warm bread</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f3" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f3" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f3" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f3" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Giant sandwiches"><legend><span class="big">🥪</span> <b>Giant sandwiches</b><small>Huge Italian sandwiches</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f4" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f4" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f4" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f4" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Pancakes"><legend><span class="big">🥞</span> <b>Pancakes</b><small>Stacks with syrup</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f5" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f5" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f5" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f5" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Pizza"><legend><span class="big">🍕</span> <b>Pizza</b><small>Cheesy and hot</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f6" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f6" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f6" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f6" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Steak"><legend><span class="big">🥩</span> <b>Steak</b><small>Pub steak or fancy steak</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f7" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f7" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f7" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f7" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Burgers"><legend><span class="big">🍔</span> <b>Burgers</b><small>Smash burgers and more</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f8" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f8" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f8" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f8" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Donuts"><legend><span class="big">🍩</span> <b>Donuts</b><small>Sprinkles on top</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f9" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f9" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f9" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f9" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Ice cream and gelato"><legend><span class="big">🍦</span> <b>Ice cream and gelato</b><small>Scoops in a cone</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f10" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f10" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f10" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f10" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Frozen yoghurt"><legend><span class="big">🍧</span> <b>Frozen yoghurt</b><small>Self-serve toppings</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f11" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f11" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f11" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f11" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Fish and chips"><legend><span class="big">🐟</span> <b>Fish and chips</b><small>At the beach</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f12" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f12" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f12" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f12" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Meat pies"><legend><span class="big">🥧</span> <b>Meat pies</b><small>Aussie pies</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f13" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f13" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f13" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f13" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Lasagna"><legend><span class="big">🍝</span> <b>Lasagna</b><small>Layers of pasta and cheese</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f14" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f14" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f14" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f14" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Nainai home cooking"><legend><span class="big">🥟</span> <b>Nainai home cooking</b><small>Chinese family food</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f15" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f15" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f15" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f15" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Toast with Vegemite"><legend><span class="big">🍞</span> <b>Toast with Vegemite</b><small>A famous Aussie taste</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f16" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f16" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f16" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f16" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Mangoes and cherries"><legend><span class="big">🥭</span> <b>Mangoes and cherries</b><small>Summer fruit</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f17" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f17" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f17" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f17" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Tim Tams and Aussie sweets"><legend><span class="big">🍪</span> <b>Tim Tams and Aussie sweets</b><small>Chocolate biscuits and lollies</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f18" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f18" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f18" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f18" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<fieldset class="q card" data-g="eat" data-t="Cheese and olives"><legend><span class="big">🧀</span> <b>Cheese and olives</b><small>Snack plate</small></legend><div class="faces">
+<label class="face"><input type="radio" name="f19" value="4"><span><em>🤩</em><i>Must!</i></span></label>
+<label class="face"><input type="radio" name="f19" value="3"><span><em>😊</em><i>Yes</i></span></label>
+<label class="face"><input type="radio" name="f19" value="2"><span><em>😐</em><i>Meh</i></span></label>
+<label class="face"><input type="radio" name="f19" value="1"><span><em>🙅</em><i>No way</i></span></label>
+</div></fieldset>
+<h2>⚖️ Round 3: This or that?</h2><p class="mut">Pick the one you like more.</p>
+<fieldset class="pair card" data-t="Beach day or Bridge day"><legend><b>Beach day or Bridge day?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="p0" value="Beach day"><span><em>🏖️</em>Beach day</span></label>
+<label class="opt"><input type="radio" name="p0" value="Bridge day"><span><em>🌉</em>Bridge day</span></label>
+</div></fieldset>
+<fieldset class="pair card" data-t="Ice cream or Donut"><legend><b>Ice cream or Donut?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="p1" value="Ice cream"><span><em>🍦</em>Ice cream</span></label>
+<label class="opt"><input type="radio" name="p1" value="Donut"><span><em>🍩</em>Donut</span></label>
+</div></fieldset>
+<fieldset class="pair card" data-t="Fast rides or Animals"><legend><b>Fast rides or Animals?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="p2" value="Fast rides"><span><em>🎢</em>Fast rides</span></label>
+<label class="opt"><input type="radio" name="p2" value="Animals"><span><em>🐨</em>Animals</span></label>
+</div></fieldset>
+<fieldset class="pair card" data-t="Sleep in or Early adventure"><legend><b>Sleep in or Early adventure?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="p3" value="Sleep in"><span><em>😴</em>Sleep in</span></label>
+<label class="opt"><input type="radio" name="p3" value="Early adventure"><span><em>🌄</em>Early adventure</span></label>
+</div></fieldset>
+<fieldset class="pair card" data-t="Swimming or Museum"><legend><b>Swimming or Museum?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="p4" value="Swimming"><span><em>🏊</em>Swimming</span></label>
+<label class="opt"><input type="radio" name="p4" value="Museum"><span><em>🏛️</em>Museum</span></label>
+</div></fieldset>
+<fieldset class="pair card" data-t="Pizza or Burger"><legend><b>Pizza or Burger?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="p5" value="Pizza"><span><em>🍕</em>Pizza</span></label>
+<label class="opt"><input type="radio" name="p5" value="Burger"><span><em>🍔</em>Burger</span></label>
+</div></fieldset>
+<fieldset class="pair card" data-t="Noodle soup or Sandwich"><legend><b>Noodle soup or Sandwich?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="p6" value="Noodle soup"><span><em>🍜</em>Noodle soup</span></label>
+<label class="opt"><input type="radio" name="p6" value="Sandwich"><span><em>🥪</em>Sandwich</span></label>
+</div></fieldset>
+<fieldset class="pair card" data-t="Arcade games or Mini golf"><legend><b>Arcade games or Mini golf?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="p7" value="Arcade games"><span><em>🕹️</em>Arcade games</span></label>
+<label class="opt"><input type="radio" name="p7" value="Mini golf"><span><em>⛳</em>Mini golf</span></label>
+</div></fieldset>
+<fieldset class="pair card" data-t="Water fight or Baking at home"><legend><b>Water fight or Baking at home?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="p8" value="Water fight"><span><em>💦</em>Water fight</span></label>
+<label class="opt"><input type="radio" name="p8" value="Baking at home"><span><em>🧁</em>Baking at home</span></label>
+</div></fieldset>
+<fieldset class="pair card" data-t="Surprise plan or Know the plan first"><legend><b>Surprise plan or Know the plan first?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="p9" value="Surprise plan"><span><em>🎁</em>Surprise plan</span></label>
+<label class="opt"><input type="radio" name="p9" value="Know the plan first"><span><em>📋</em>Know the plan first</span></label>
+</div></fieldset>
+<h2>🎚️ Round 4: How do you like it?</h2>
+<fieldset class="set card" data-t="How spicy can food be?"><legend><b>How spicy can food be?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="s0" value="None"><span><em>🙅</em>None</span></label>
+<label class="opt"><input type="radio" name="s0" value="A little"><span><em>🌶️</em>A little</span></label>
+<label class="opt"><input type="radio" name="s0" value="Medium"><span><em>🌶️🌶️</em>Medium</span></label>
+<label class="opt"><input type="radio" name="s0" value="Hot"><span><em>🔥</em>Hot</span></label>
+</div></fieldset>
+<fieldset class="set card" data-t="Rides and heights?"><legend><b>Rides and heights?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="s1" value="Gentle only"><span><em>🐢</em>Gentle only</span></label>
+<label class="opt"><input type="radio" name="s1" value="Medium"><span><em>🚗</em>Medium</span></label>
+<label class="opt"><input type="radio" name="s1" value="Scary is fun"><span><em>🚀</em>Scary is fun</span></label>
+</div></fieldset>
+<fieldset class="set card" data-t="How far can you walk?"><legend><b>How far can you walk?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="s2" value="Short"><span><em>🚶</em>Short</span></label>
+<label class="opt"><input type="radio" name="s2" value="Medium"><span><em>🚶‍♂️</em>Medium</span></label>
+<label class="opt"><input type="radio" name="s2" value="Long"><span><em>🥾</em>Long</span></label>
+</div></fieldset>
+<fieldset class="set card" data-t="When should we start the day?"><legend><b>When should we start the day?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="s3" value="Sleep in"><span><em>😴</em>Sleep in</span></label>
+<label class="opt"><input type="radio" name="s3" value="10am"><span><em>⏰</em>10am</span></label>
+<label class="opt"><input type="radio" name="s3" value="8 or 9am"><span><em>🌤️</em>8 or 9am</span></label>
+<label class="opt"><input type="radio" name="s3" value="Early"><span><em>🌅</em>Early</span></label>
+</div></fieldset>
+<fieldset class="set card" data-t="New Year fireworks?"><legend><b>New Year fireworks?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="s4" value="9pm only"><span><em>🌙</em>9pm only</span></label>
+<label class="opt"><input type="radio" name="s4" value="Try for midnight"><span><em>🎆</em>Try for midnight</span></label>
+</div></fieldset>
+<fieldset class="set card" data-t="How deep is the water?"><legend><b>How deep is the water?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="s5" value="Shallow"><span><em>🦆</em>Shallow</span></label>
+<label class="opt"><input type="radio" name="s5" value="OK"><span><em>🏊</em>OK</span></label>
+<label class="opt"><input type="radio" name="s5" value="Deep is fun"><span><em>🐬</em>Deep is fun</span></label>
+</div></fieldset>
+<fieldset class="set card" data-t="Crowds?"><legend><b>Crowds?</b></legend><div class="opts">
+<label class="opt"><input type="radio" name="s6" value="Fine"><span><em>🙂</em>Fine</span></label>
+<label class="opt"><input type="radio" name="s6" value="Not much"><span><em>😬</em>Not much</span></label>
+<label class="opt"><input type="radio" name="s6" value="Hate them"><span><em>🙅</em>Hate them</span></label>
+</div></fieldset>
+<h2>🌟 Round 5: Secret interests</h2><p class="mut">Tap EVERYTHING that sounds fun to try. We will see what we can add!</p><div class="chips" data-g="try">
+<label class="chip"><input type="checkbox" name="i0" value="Taronga Zoo"><span><em>🦒</em>Taronga Zoo</span></label>
+<label class="chip"><input type="checkbox" name="i1" value="Sea aquarium"><span><em>🐠</em>Sea aquarium</span></label>
+<label class="chip"><input type="checkbox" name="i2" value="Sydney Tower view"><span><em>🗼</em>Sydney Tower view</span></label>
+<label class="chip"><input type="checkbox" name="i3" value="Harbour playground"><span><em>🛝</em>Harbour playground</span></label>
+<label class="chip"><input type="checkbox" name="i4" value="Giant fruit bats"><span><em>🦇</em>Giant fruit bats</span></label>
+<label class="chip"><input type="checkbox" name="i5" value="Chinese garden"><span><em>🏮</em>Chinese garden</span></label>
+<label class="chip"><input type="checkbox" name="i6" value="Science museum"><span><em>🔬</em>Science museum</span></label>
+<label class="chip"><input type="checkbox" name="i7" value="Mini golf"><span><em>⛳</em>Mini golf</span></label>
+<label class="chip"><input type="checkbox" name="i8" value="Bowling"><span><em>🎳</em>Bowling</span></label>
+<label class="chip"><input type="checkbox" name="i9" value="Arcade games"><span><em>🕹️</em>Arcade games</span></label>
+<label class="chip"><input type="checkbox" name="i10" value="Trampoline park"><span><em>🤸</em>Trampoline park</span></label>
+<label class="chip"><input type="checkbox" name="i11" value="Kayaking"><span><em>🛶</em>Kayaking</span></label>
+<label class="chip"><input type="checkbox" name="i12" value="Bike ride"><span><em>🚲</em>Bike ride</span></label>
+<label class="chip"><input type="checkbox" name="i13" value="Picnic in a park"><span><em>🧺</em>Picnic in a park</span></label>
+<label class="chip"><input type="checkbox" name="i14" value="Movie night"><span><em>🎬</em>Movie night</span></label>
+<label class="chip"><input type="checkbox" name="i15" value="Board game night"><span><em>🎲</em>Board game night</span></label>
+<label class="chip"><input type="checkbox" name="i16" value="Art or craft workshop"><span><em>🎨</em>Art or craft workshop</span></label>
+<label class="chip"><input type="checkbox" name="i17" value="Lego shop"><span><em>🧱</em>Lego shop</span></label>
+<label class="chip"><input type="checkbox" name="i18" value="Bubble tea"><span><em>🧋</em>Bubble tea</span></label>
+<label class="chip"><input type="checkbox" name="i19" value="Scooter or skate"><span><em>🛴</em>Scooter or skate</span></label>
+<label class="chip"><input type="checkbox" name="i20" value="Fishing"><span><em>🎣</em>Fishing</span></label>
+<label class="chip"><input type="checkbox" name="i21" value="Night market"><span><em>🌃</em>Night market</span></label>
+<label class="chip"><input type="checkbox" name="i22" value="Science show"><span><em>🧪</em>Science show</span></label>
+<label class="chip"><input type="checkbox" name="i23" value="Rock pools"><span><em>🦀</em>Rock pools</span></label>
+<label class="chip"><input type="checkbox" name="i24" value="Bush walk"><span><em>🥾</em>Bush walk</span></label>
+<label class="chip"><input type="checkbox" name="i25" value="Chocolate shop"><span><em>🍫</em>Chocolate shop</span></label>
+<label class="chip"><input type="checkbox" name="i26" value="Trading cards shop"><span><em>🃏</em>Trading cards shop</span></label>
+<label class="chip"><input type="checkbox" name="i27" value="Anime shop"><span><em>🎌</em>Anime shop</span></label>
+<label class="chip"><input type="checkbox" name="i28" value="Pool day"><span><em>🏊</em>Pool day</span></label>
+<label class="chip"><input type="checkbox" name="i29" value="Big park to run in"><span><em>🌳</em>Big park to run in</span></label>
+</div><label class="tq" for="own">Your own idea:</label><input type="text" id="own" class="txt" data-q="My own idea" maxlength="120" placeholder="Type or ask a grown-up to type">
+<h2>😬 Round 6: Not for me</h2><p class="mut">Tap anything you do NOT like or that worries you. It helps us avoid it.</p><div class="chips" data-g="hate">
+<label class="chip hate"><input type="checkbox" name="h0" value="High places"><span><em>🏔️</em>High places</span></label>
+<label class="chip hate"><input type="checkbox" name="h1" value="Loud noises"><span><em>🔊</em>Loud noises</span></label>
+<label class="chip hate"><input type="checkbox" name="h2" value="Spiders"><span><em>🕷️</em>Spiders</span></label>
+<label class="chip hate"><input type="checkbox" name="h3" value="Snakes"><span><em>🐍</em>Snakes</span></label>
+<label class="chip hate"><input type="checkbox" name="h4" value="Crowds"><span><em>👥</em>Crowds</span></label>
+<label class="chip hate"><input type="checkbox" name="h5" value="Getting wet"><span><em>💧</em>Getting wet</span></label>
+<label class="chip hate"><input type="checkbox" name="h6" value="Long walks"><span><em>🚶</em>Long walks</span></label>
+<label class="chip hate"><input type="checkbox" name="h7" value="Spicy food"><span><em>🌶️</em>Spicy food</span></label>
+<label class="chip hate"><input type="checkbox" name="h8" value="Waiting in lines"><span><em>⏳</em>Waiting in lines</span></label>
+<label class="chip hate"><input type="checkbox" name="h9" value="Strong smells"><span><em>👃</em>Strong smells</span></label>
+<label class="chip hate"><input type="checkbox" name="h10" value="Deep water"><span><em>🌊</em>Deep water</span></label>
+<label class="chip hate"><input type="checkbox" name="h11" value="Scary rides"><span><em>🎢</em>Scary rides</span></label>
+<label class="chip hate"><input type="checkbox" name="h12" value="Early mornings"><span><em>⏰</em>Early mornings</span></label>
+<label class="chip hate"><input type="checkbox" name="h13" value="Being hot"><span><em>🥵</em>Being hot</span></label>
+<label class="chip hate"><input type="checkbox" name="h14" value="Getting dirty"><span><em>🧼</em>Getting dirty</span></label>
+<label class="chip hate"><input type="checkbox" name="h15" value="Trying new food"><span><em>🍽️</em>Trying new food</span></label>
+<label class="chip hate"><input type="checkbox" name="h16" value="Boats"><span><em>⛴️</em>Boats</span></label>
+<label class="chip hate"><input type="checkbox" name="h17" value="Bugs"><span><em>🐛</em>Bugs</span></label>
+<label class="chip hate"><input type="checkbox" name="h18" value="Dark places"><span><em>🌑</em>Dark places</span></label>
+<label class="chip hate"><input type="checkbox" name="h19" value="Being cold"><span><em>🥶</em>Being cold</span></label>
+</div>
+<h2>💬 Round 7: All about me</h2>
+<label class="tq" for="fav_food">My favourite food is...</label><input type="text" id="fav_food" class="txt" data-q="My favourite food is..." maxlength="140">
+<label class="tq" for="fav_animal">My favourite animal is...</label><input type="text" id="fav_animal" class="txt" data-q="My favourite animal is..." maxlength="140">
+<label class="tq" for="fav_thing">My favourite thing we did in Sydney before is...</label><input type="text" id="fav_thing" class="txt" data-q="My favourite thing we did in Sydney before is..." maxlength="140">
+<label class="tq" for="want_most">The ONE thing I want to do most is...</label><input type="text" id="want_most" class="txt" data-q="The ONE thing I want to do most is..." maxlength="140">
+<label class="tq" for="never">The ONE thing I never want to do is...</label><input type="text" id="never" class="txt" data-q="The ONE thing I never want to do is..." maxlength="140">
+<label class="tq" for="new_food">A food I have never tried but want to try is...</label><input type="text" id="new_food" class="txt" data-q="A food I have never tried but want to try is..." maxlength="140">
+<label class="tq" for="laugh">The thing that makes me laugh the most is...</label><input type="text" id="laugh" class="txt" data-q="The thing that makes me laugh the most is..." maxlength="140">
+<label class="tq" for="wish">My best wish for this holiday is...</label><input type="text" id="wish" class="txt" data-q="My best wish for this holiday is..." maxlength="140">
+<button type="button" class="go" id="finish">🚀 Finish and make my message for Dad</button>
+<div class="result" id="result" hidden><h2 style="margin-top:0">🎉 You did it!</h2><p>Tap <b>Send with WhatsApp</b> or <b>Copy</b>, then send it to Dad.</p><textarea id="out" readonly></textarea><div class="btns"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send with WhatsApp</a><button type="button" class="btn" id="copy">Copy</button></div><p class="mut" id="msg"></p><p class="mut">If a button does not work: press and hold the text, choose Select All, then Copy.</p></div>
+</form></div>
+<script>
+(function(){try{
+function Q(s,r){return (r||document).querySelectorAll(s)}
+var all=Q(".q,.pair,.set"),total=all.length,bar=document.getElementById("bar"),cnt=document.getElementById("cnt");
+function progress(){var n=0,i;for(i=0;i<all.length;i++){if(all[i].querySelector("input:checked")){n++}}bar.style.width=Math.round(n*100/total)+"%";cnt.textContent=n+" of "+total+" answered"+(n===total?" - amazing!":"")}
+document.addEventListener("change",progress);progress();
+function who(){var r=document.querySelector("input[name=who]:checked");return r?r.value:"(name not picked)"}
+function join(a){return a.length?a.join(", "):"-"}
+function build(){var L=[],i,j,g,v,e,names={4:"MUST / LOVE IT",3:"YES",2:"MEH",1:"NO WAY"};
+L.push("HOLIDAY QUIZ from "+who());
+var groups=[["do","ACTIVITIES"],["eat","FOOD"]];
+for(g=0;g<groups.length;g++){L.push("");L.push("== "+groups[g][1]+" ==");for(v=4;v>=1;v--){var a=[];for(i=0;i<all.length;i++){e=all[i];if(e.getAttribute("data-g")===groups[g][0]){var c=e.querySelector("input:checked");if(c&&Number(c.value)===v){a.push(e.getAttribute("data-t"))}}}L.push(names[v]+": "+join(a))}
+var na=[];for(i=0;i<all.length;i++){e=all[i];if(e.getAttribute("data-g")===groups[g][0]&&!e.querySelector("input:checked")){na.push(e.getAttribute("data-t"))}}L.push("NOT ANSWERED: "+join(na))}
+L.push("");L.push("== THIS OR THAT ==");for(i=0;i<all.length;i++){e=all[i];if(e.className.indexOf("pair")>-1){var p=e.querySelector("input:checked");L.push(e.getAttribute("data-t")+": "+(p?p.value:"-"))}}
+L.push("");L.push("== HOW I LIKE IT ==");for(i=0;i<all.length;i++){e=all[i];if(e.className.indexOf("set")>-1){var s=e.querySelector("input:checked");L.push(e.getAttribute("data-t")+" "+(s?s.value:"-"))}}
+var ch=Q(".chips");for(j=0;j<ch.length;j++){var picked=[],boxes=Q("input:checked",ch[j]);for(i=0;i<boxes.length;i++){picked.push(boxes[i].value)}L.push("");L.push(ch[j].getAttribute("data-g")==="try"?"== WANT TO TRY (ideas not in the plan) ==":"== NOT FOR ME ==");L.push(join(picked))}
+L.push("");L.push("== ABOUT ME ==");var t=Q(".txt");for(i=0;i<t.length;i++){if(t[i].value.replace(/\s+/g,"")!==""){L.push(t[i].getAttribute("data-q")+" "+t[i].value)}}
+return L.join("\n")}
+document.getElementById("finish").onclick=function(){var text=build(),out=document.getElementById("out"),res=document.getElementById("result");out.value=text;res.hidden=false;document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(text);try{res.scrollIntoView()}catch(e){}};
+document.getElementById("copy").onclick=function(){var out=document.getElementById("out"),m=document.getElementById("msg");function fb(){out.removeAttribute("readonly");out.focus();out.select();try{document.execCommand("copy");m.textContent="Copied!"}catch(e){m.textContent="Press and hold the text, then choose Copy."}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(function(){m.textContent="Copied!"},fb)}else{fb()}};
+}catch(e){}})();
+</script></body></html>

@@ -19,6 +19,25 @@ td.s{text-align:center;font-weight:700;min-width:46px}.s4,.s3{background:var(--g
 .p-love{background:var(--good)}.p-veto{background:var(--bad)}.p-clash{background:var(--mid)}
 ul{margin:4px 0;padding-left:20px}
 #summary{min-height:260px}
+.status{margin:12px 0 0}.chip{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--none);margin:2px 6px 2px 0;font-weight:700;font-size:14px}.chip.ok{background:var(--good)}
+button.big{background:#ff6b57;font-size:18px;padding:14px 22px}button:disabled{background:var(--none);color:var(--mut);cursor:not-allowed}
+#reveal{margin-top:24px}
+.hero{background:linear-gradient(135deg,#ffd43b,#ff8fab 55%,#74c0fc);color:#1d2b3a;border-radius:20px;padding:22px 16px;text-align:center}
+.hero h2{margin:0 0 6px;font-size:28px}.team{margin-top:10px}.tm{display:inline-block;margin:3px 8px;font-weight:800;background:#fffa;border-radius:99px;padding:4px 12px 4px 4px}
+.rcard{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px;margin:14px 0;animation:pop .5s ease both}
+.rcard h3{font-size:21px;margin:0 0 8px}
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+.av{display:inline-block;width:26px;height:26px;line-height:26px;border-radius:50%;text-align:center;color:#fff;font-weight:800;font-size:14px;margin-left:3px}
+.avs{display:inline-block;min-width:30px}
+.brow{display:grid;grid-template-columns:minmax(110px,34%) 1fr auto;gap:8px;align-items:center;margin:7px 0}
+.blab{font-weight:700;font-size:15px}.btrack{height:20px;background:var(--none);border-radius:99px;overflow:hidden}.bfill{height:100%;background:linear-gradient(90deg,#74c0fc,#2fb344);border-radius:99px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}.chip2{background:var(--good);border-radius:99px;padding:6px 12px;font-weight:700}
+.battle{border:2px dashed #ff6b57;border-radius:14px;padding:8px 10px;margin:8px 0}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.award{background:var(--none);border-radius:16px;padding:12px;text-align:center}.award .e{font-size:38px}.award b{display:block}
+.split{display:flex;height:34px;border-radius:99px;overflow:hidden;margin:6px 0;font-weight:800;color:#1d2b3a}.split div{display:flex;align-items:center;justify-content:center;padding:0 6px;white-space:nowrap}
+.bubbles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bub{border-radius:99px;padding:6px 14px;background:#ffe08a;color:#1d2b3a;font-weight:800}
+.quote{background:var(--none);border-radius:14px;padding:8px 12px;margin:8px 0}
+.sim{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:8px 0}
 </style></head><body><div class="wrap">
 <h1>Family Quiz Review</h1>
 <p class="mut">Paste each person's message from the quiz into their own box, then tap <b>Analyse</b>. Leave a box empty if that person has not done it yet. Nothing is uploaded or saved: everything stays on this page.</p>
@@ -30,6 +49,11 @@ ul{margin:4px 0;padding-left:20px}
 </div>
 <button id="go" type="button">Analyse</button><button id="clear" type="button" class="alt">Clear all</button>
 <div id="notes"></div>
+<h2>Kids' Reveal</h2>
+<p class="mut">A fun picture report for the kids. It unlocks only when all four people have pasted their message.</p>
+<div class="status" id="status"></div>
+<button id="reveal" type="button" class="big" disabled>Kids' reveal locked</button>
+<div id="reveal-out"></div>
 <div id="out"></div>
 </div>
 <script>
@@ -121,7 +145,99 @@ function analyse(){
  var cp=el("button","","Copy summary");cp.type="button";cp.onclick=function(){ta.select();try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value)}else{document.execCommand("copy")}}catch(e){}};sbox.appendChild(cp);
  out.insertBefore(sbox,out.firstChild);
 }
+var COL={"Chloe":"#ff6fa5","Alex":"#3aa0ff","Jo":"#2fb344","Dad":"#ff9f1c"};
+function av(name){var s=el("span","av",name.charAt(0));s.style.background=COL[name]||"#888";s.title=name;return s}
+function avs(names){var w=el("span","avs"),i;for(i=0;i<names.length;i++){w.appendChild(av(names[i]))}return w}
+function ready(i){var t=trim(document.getElementById("in"+i).value);if(!t){return null}var P=parse(t);return (keys(P.act).length+keys(P.food).length>0)?P:null}
+function refreshStatus(){var st=document.getElementById("status"),btn=document.getElementById("reveal"),i,n=0;st.textContent="";
+ for(i=0;i<NAMES.length;i++){var ok=!!ready(i);if(ok){n++}st.appendChild(el("span","chip"+(ok?" ok":""),(ok?"✅ ":"⏳ ")+NAMES[i]))}
+ btn.disabled=(n<4);btn.textContent=n<4?("🔒 Kids' reveal unlocks when all 4 are in ("+n+" of 4)"):"🔓 Open the Kids' Reveal!"}
+function itemStats(people,key){var all=[],p,i,out=[];for(p=0;p<people.length;p++){all=all.concat(keys(people[p].P[key]))}all=uniq(all);
+ for(i=0;i<all.length;i++){var it=all[i],sc={},tot=0,n=0,must=[],no=[],love=[],mn=9,mx=0;
+  for(p=0;p<people.length;p++){var s=people[p].P[key][it];if(s){sc[people[p].name]=s;tot+=s;n++;if(s===4){must.push(people[p].name)}if(s===1){no.push(people[p].name)}if(s>=3){love.push(people[p].name)}if(s<mn){mn=s}if(s>mx){mx=s}}}
+  out.push({it:it,sc:sc,avg:n?tot/n:0,n:n,must:must,no:no,love:love,gap:n>1?mx-mn:0})}
+ out.sort(function(a,b){return (b.avg-a.avg)||(b.must.length-a.must.length)});return out}
+function barList(title,rows,max){var card=el("div","rcard"),i;card.appendChild(el("h3","",title));
+ for(i=0;i<rows.length&&i<max;i++){var r=rows[i],row=el("div","brow"),tr=el("div","btrack"),f=el("div","bfill");row.appendChild(el("div","blab",r.it));f.style.width=Math.round(r.avg/4*100)+"%";tr.appendChild(f);row.appendChild(tr);row.appendChild(avs(r.must));card.appendChild(row)}
+ card.appendChild(el("p","mut","Longer bar = more family love. Coloured circles = who said MUST DO."));return card}
+function maxBy(people,fn,minv){var best=-1,w=[],i,v;for(i=0;i<people.length;i++){v=fn(people[i].P);if(v===null||v===undefined){continue}if(v>best){best=v;w=[people[i].name]}else if(v===best){w.push(people[i].name)}}return {v:best,w:w}}
+function minBy(people,fn){var best=99,w=[],i,v;for(i=0;i<people.length;i++){v=fn(people[i].P);if(v===null||v===undefined){continue}if(v<best){best=v;w=[people[i].name]}else if(v===best){w.push(people[i].name)}}return {v:best,w:w}}
+function lv(P,q,map){var a=P.likes[q];return (a!==undefined&&map[a]!==undefined)?map[a]:null}
+function countVals(o,test){var k,n=0;for(k in o){if(Object.prototype.hasOwnProperty.call(o,k)&&test(o[k])){n++}}return n}
+function reveal(){
+ var people=[],i,p,R=document.getElementById("reveal-out");R.textContent="";
+ for(i=0;i<NAMES.length;i++){var P=ready(i);if(P){people.push({name:NAMES[i],P:P})}}
+ if(people.length<4){return}
+ var A=itemStats(people,"act"),F=itemStats(people,"food");
+ var hero=el("div","hero");hero.appendChild(el("h2","","🎉 The Great Family Holiday Report 🎉"));
+ hero.appendChild(el("p","","Four people answered. Here is what the whole family really wants!"));
+ var team=el("div","team");for(p=0;p<people.length;p++){var tm=el("span","tm");tm.appendChild(av(people[p].name));tm.appendChild(document.createTextNode(" "+people[p].name));team.appendChild(tm)}
+ hero.appendChild(team);R.appendChild(hero);
+ var un=el("div","rcard");un.appendChild(el("h3","","🤝 Everybody says YES!"));var uc=el("div","chips2"),cnt=0;
+ for(i=0;i<A.length;i++){if(A[i].n===4&&A[i].love.length===4){uc.appendChild(el("span","chip2","🎢 "+A[i].it));cnt++}}
+ for(i=0;i<F.length;i++){if(F[i].n===4&&F[i].love.length===4){uc.appendChild(el("span","chip2","😋 "+F[i].it));cnt++}}
+ if(!cnt){uc.appendChild(el("span","","Nobody agrees on everything. Time to share and take turns!"))}
+ un.appendChild(uc);R.appendChild(un);
+ R.appendChild(barList("🏆 Activity Hall of Fame",A,8));
+ R.appendChild(barList("😋 Yum-o-meter: Food Hall of Fame",F,8));
+ var bt=el("div","rcard");bt.appendChild(el("h3","","⚔️ Battle Zone: big disagreements"));var bc=0,all=A.concat(F);
+ all.sort(function(a,b){return b.gap-a.gap});
+ for(i=0;i<all.length&&bc<6;i++){var x=all[i];if(x.gap>=2){var loves=[],hates=[],nm;for(nm in x.sc){if(Object.prototype.hasOwnProperty.call(x.sc,nm)){if(x.sc[nm]>=3){loves.push(nm)}else if(x.sc[nm]<=2){hates.push(nm)}}}
+  var b=el("div","battle");b.appendChild(el("b","",x.it+" "));b.appendChild(document.createTextNode("🤩 "));b.appendChild(avs(loves));b.appendChild(document.createTextNode(" vs 🙅 "));b.appendChild(avs(hates));bt.appendChild(b);bc++}}
+ if(!bc){bt.appendChild(el("p","","No big battles. This family agrees a lot!"))}
+ R.appendChild(bt);
+ var sim=el("div","rcard");sim.appendChild(el("h3","","👯 Who is most alike?"));var pairs=[],a,b2;
+ for(a=0;a<people.length;a++){for(b2=a+1;b2<people.length;b2++){var d=0,n=0,k2;
+  for(k2=0;k2<all.length;k2++){var s1=all[k2].sc[people[a].name],s2=all[k2].sc[people[b2].name];if(s1&&s2){d+=Math.abs(s1-s2);n++}}
+  if(n>=5){pairs.push({a:people[a].name,b:people[b2].name,pct:Math.round(100*(1-d/(3*n)))})}}}
+ pairs.sort(function(x,y){return y.pct-x.pct});
+ for(i=0;i<pairs.length;i++){var row=el("div","sim"),lab=el("div","");lab.appendChild(av(pairs[i].a));lab.appendChild(av(pairs[i].b));var tr=el("div","btrack"),f=el("div","bfill");f.style.width=pairs[i].pct+"%";tr.appendChild(f);row.appendChild(lab);row.appendChild(tr);row.appendChild(el("b","",pairs[i].pct+"%"+(i===0?" 👑 Twins!":"")));sim.appendChild(row)}
+ sim.appendChild(el("p","mut","Based on how similar their answers were across all activities and foods."));R.appendChild(sim);
+ var aw=el("div","rcard");aw.appendChild(el("h3","","🏅 The Awards"));var ag=el("div","awards");
+ function award(e,t,r,note){if(!r||!r.w.length||r.w.length===people.length){return}var c=el("div","award");c.appendChild(el("div","e",e));c.appendChild(el("b","",t));c.appendChild(avs(r.w));c.appendChild(el("div","mut",r.w.join(" and ")+" - "+note));ag.appendChild(c)}
+ award("🌶️","Spice Champion",maxBy(people,function(P){return lv(P,"How spicy can food be?",{"None":0,"A little":1,"Medium":2,"Hot":3})}),"can handle the heat");
+ award("🚀","Bravest Rider",maxBy(people,function(P){return lv(P,"Rides and heights?",{"Gentle only":0,"Medium":1,"Scary is fun":2})}),"loves the scary bits");
+ award("🥾","Super Walker",maxBy(people,function(P){return lv(P,"How far can you walk?",{"Short":0,"Medium":1,"Long":2})}),"can walk the furthest");
+ award("🌅","Early Bird",maxBy(people,function(P){return lv(P,"When should we start the day?",{"Sleep in":0,"10am":1,"8 or 9am":2,"Early":3})}),"is up first");
+ award("😴","Sleepyhead",minBy(people,function(P){return lv(P,"When should we start the day?",{"Sleep in":0,"10am":1,"8 or 9am":2,"Early":3})}),"likes a lie-in");
+ award("🍔","Biggest Foodie",maxBy(people,function(P){return countVals(P.food,function(v){return v>=3})}),"said yes to the most food");
+ award("🎢","Adventurer",maxBy(people,function(P){return countVals(P.act,function(v){return v===4})}),"picked the most MUST DOs");
+ award("🔍","Explorer",maxBy(people,function(P){return P.tryList.length}),"found the most new ideas");
+ award("🙅","Pickiest",maxBy(people,function(P){return countVals(P.food,function(v){return v===1})+countVals(P.act,function(v){return v===1})}),"said no way the most");
+ aw.appendChild(ag);R.appendChild(aw);
+ var tt=el("div","rcard");tt.appendChild(el("h3","","⚖️ This or That"));var pk=[];for(p=0;p<people.length;p++){pk=pk.concat(keys(people[p].P.pairs))}pk=uniq(pk);
+ var cols=["#74c0fc","#ffd43b"];
+ for(i=0;i<pk.length;i++){var opts={},ok=[],pp;for(p=0;p<people.length;p++){var ch=people[p].P.pairs[pk[i]];if(ch){if(!opts[ch]){opts[ch]=[];ok.push(ch)}opts[ch].push(people[p].name)}}
+  if(!ok.length){continue}tt.appendChild(el("b","",pk[i]));var sp=el("div","split"),tot=0,j;for(j=0;j<ok.length;j++){tot+=opts[ok[j]].length}
+  for(j=0;j<ok.length;j++){var seg=el("div","",ok[j]+" ("+opts[ok[j]].join(", ")+")");seg.style.width=Math.round(opts[ok[j]].length/tot*100)+"%";seg.style.background=cols[j%2];sp.appendChild(seg)}tt.appendChild(sp)}
+ R.appendChild(tt);
+ var tr2={},tk=[];for(p=0;p<people.length;p++){var tl=people[p].P.tryList;for(i=0;i<tl.length;i++){if(!tr2[tl[i]]){tr2[tl[i]]=[];tk.push(tl[i])}tr2[tl[i]].push(people[p].name)}}
+ tk.sort(function(x,y){return tr2[y].length-tr2[x].length});
+ var wall=el("div","rcard");wall.appendChild(el("h3","","🌟 Secret Interests Wall"));var bb=el("div","bubbles");
+ for(i=0;i<tk.length;i++){var bu=el("span","bub",tk[i]+" x"+tr2[tk[i]].length);bu.style.fontSize=(14+tr2[tk[i]].length*3)+"px";bb.appendChild(bu)}
+ if(!tk.length){bb.appendChild(el("span","","No new ideas yet."))}wall.appendChild(bb);wall.appendChild(el("p","mut","Bigger bubble = more people want to try it."));R.appendChild(wall);
+ var q=el("div","rcard");q.appendChild(el("h3","","💬 In their own words"));
+ for(p=0;p<people.length;p++){var ab=people[p].P.about,got=false;for(i=0;i<ab.length;i++){if(ab[i][1]){if(!got){var hd=el("div","");hd.appendChild(av(people[p].name));hd.appendChild(el("b","","  "+people[p].name));q.appendChild(hd);got=true}q.appendChild(el("div","quote",ab[i][0]+" "+ab[i][1]))}}}
+ R.appendChild(q);
+ var hr={},hk=[];for(p=0;p<people.length;p++){var hl=people[p].P.hate;for(i=0;i<hl.length;i++){if(!hr[hl[i]]){hr[hl[i]]=[];hk.push(hl[i])}hr[hl[i]].push(people[p].name)}}
+ hk.sort(function(x,y){return hr[y].length-hr[x].length});
+ var av2=el("div","rcard");av2.appendChild(el("h3","","🛡️ Things we will look after"));var hc=el("div","chips2");
+ for(i=0;i<hk.length;i++){var c2=el("span","chip2",hk[i]+" ");c2.style.background="#ffd3cc";c2.style.color="#1d2b3a";c2.appendChild(avs(hr[hk[i]]));hc.appendChild(c2)}
+ if(!hk.length){hc.appendChild(el("span","","No worries listed."))}av2.appendChild(hc);R.appendChild(av2);
+ var plan=el("div","rcard");plan.appendChild(el("h3","","🗺️ What happens next"));
+ var keep=[],skip=[],add=[];
+ for(i=0;i<A.length&&keep.length<5;i++){if(A[i].avg>=3&&A[i].no.length===0){keep.push(A[i].it)}}
+ for(i=0;i<A.length;i++){if(A[i].no.length>=2||A[i].avg<2.3){skip.push(A[i].it)}}
+ for(i=0;i<tk.length&&add.length<6;i++){if(tr2[tk[i]].length>=2){add.push(tk[i])}}
+ var ul=el("ul");ul.appendChild(el("li","","Definitely keep: "+(keep.length?keep.join(", "):"nothing everyone agrees on yet")));
+ ul.appendChild(el("li","","Maybe skip or shorten: "+(skip.length?skip.join(", "):"nothing")));
+ ul.appendChild(el("li","","New ideas to add: "+(add.length?add.join(", "):"none picked by 2 or more people")));
+ plan.appendChild(ul);plan.appendChild(el("p","mut","Dad will update the plan with all of this!"));R.appendChild(plan);
+ try{R.scrollIntoView()}catch(e){}
+}
+var TA=document.getElementsByTagName("textarea"),ti;for(ti=0;ti<TA.length;ti++){TA[ti].addEventListener("input",refreshStatus)}
+document.getElementById("reveal").onclick=reveal;refreshStatus();
 document.getElementById("go").onclick=analyse;
-document.getElementById("clear").onclick=function(){var i;for(i=0;i<NAMES.length;i++){document.getElementById("in"+i).value=""}document.getElementById("out").textContent="";document.getElementById("notes").textContent=""};
+document.getElementById("clear").onclick=function(){var i;for(i=0;i<NAMES.length;i++){document.getElementById("in"+i).value=""}document.getElementById("out").textContent="";document.getElementById("notes").textContent="";document.getElementById("reveal-out").textContent="";refreshStatus()};
 }catch(e){}})();
 </script></body></html>

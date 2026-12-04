@@ -405,7 +405,7 @@ textarea{width:100%;min-height:260px;font:14px/1.4 ui-monospace,Menlo,monospace;
 <label class="tq" for="laugh">The thing that makes me laugh the most is...</label><input type="text" id="laugh" class="txt" data-q="The thing that makes me laugh the most is..." maxlength="140">
 <label class="tq" for="wish">My best wish for this holiday is...</label><input type="text" id="wish" class="txt" data-q="My best wish for this holiday is..." maxlength="140">
 <button type="button" class="go" id="finish">🚀 Finish and make my message for Dad</button>
-<div class="result" id="result" hidden><h2 style="margin-top:0">🎉 You did it!</h2><p>Tap <b>Send in Messages</b>, pick Dad and press send. Or tap <b>Copy</b> and paste it into Messages.</p><textarea id="out" readonly></textarea><div class="btns"><button type="button" class="btn" id="share">Send in Messages</button><a class="btn" id="sms" href="#">Open Messages app</a><button type="button" class="btn" id="copy">Copy</button></div><p class="mut" id="msg"></p><p class="mut">If a button does not work: press and hold the text, choose Select All, then Copy.</p></div>
+<div class="result" id="result" hidden><h2 style="margin-top:0">🎉 You did it!</h2><p>Tap <b>Send in Messages</b>, pick Dad and press send. Or tap <b>Copy</b> and paste it into Messages.</p><textarea id="out" readonly></textarea><div class="btns"><button type="button" class="btn" id="share">Send in Messages</button><button type="button" class="btn" id="copy">Copy</button></div><p class="mut" id="msg"></p><p class="mut">If a button does not work: press and hold the text, choose Select All, then Copy.</p></div>
 </form></div>
 <script>
 (function(){try{
@@ -425,9 +425,9 @@ L.push("");L.push("== HOW I LIKE IT ==");for(i=0;i<all.length;i++){e=all[i];if(e
 var ch=Q(".chips");for(j=0;j<ch.length;j++){var picked=[],boxes=Q("input:checked",ch[j]);for(i=0;i<boxes.length;i++){picked.push(boxes[i].value)}L.push("");L.push(ch[j].getAttribute("data-g")==="try"?"== WANT TO TRY (ideas not in the plan) ==":"== NOT FOR ME ==");L.push(join(picked))}
 L.push("");L.push("== ABOUT ME ==");var t=Q(".txt");for(i=0;i<t.length;i++){if(t[i].value.replace(/\s+/g,"")!==""){L.push(t[i].getAttribute("data-q")+" "+t[i].value)}}
 return L.join("\n")}
-document.getElementById("finish").onclick=function(){var text=build(),out=document.getElementById("out"),res=document.getElementById("result");out.value=text;res.hidden=false;document.getElementById("sms").href="sms:&body="+encodeURIComponent(text);try{res.scrollIntoView()}catch(e){}};
+document.getElementById("finish").onclick=function(){var text=build(),out=document.getElementById("out"),res=document.getElementById("result");out.value=text;res.hidden=false;try{res.scrollIntoView()}catch(e){}};
 document.getElementById("copy").onclick=function(){var out=document.getElementById("out"),m=document.getElementById("msg");function fb(){out.removeAttribute("readonly");out.focus();out.select();try{document.execCommand("copy");m.textContent="Copied!"}catch(e){m.textContent="Press and hold the text, then choose Copy."}}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(function(){m.textContent="Copied!"},fb)}else{fb()}};
-var sh=document.getElementById("share");if(sh){if(!navigator.share){sh.style.display="none"}sh.onclick=function(){var v=document.getElementById("out").value;if(navigator.share){navigator.share({text:v}).catch(function(){})}else{location.href=document.getElementById("sms").href}}}
+var sh=document.getElementById("share");if(sh){if(!navigator.share){sh.style.display="none"}sh.onclick=function(){var v=document.getElementById("out").value;if(navigator.share){navigator.share({text:v}).catch(function(){})}}}
 }catch(e){}})();
 </script></body></html>

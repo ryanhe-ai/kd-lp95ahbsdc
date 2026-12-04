@@ -174,16 +174,15 @@ function reveal(){
  var team=el("div","team");for(p=0;p<people.length;p++){var tm=el("span","tm");tm.appendChild(av(people[p].name));tm.appendChild(document.createTextNode(" "+people[p].name));team.appendChild(tm)}
  hero.appendChild(team);R.appendChild(hero);
  var un=el("div","rcard");un.appendChild(el("h3","","🤝 Everybody says YES!"));var uc=el("div","chips2"),cnt=0;
- for(i=0;i<A.length;i++){if(A[i].n===4&&A[i].love.length===4){uc.appendChild(el("span","chip2","🎢 "+A[i].it));cnt++}}
- for(i=0;i<F.length;i++){if(F[i].n===4&&F[i].love.length===4){uc.appendChild(el("span","chip2","😋 "+F[i].it));cnt++}}
+ for(i=0;i<A.length;i++){if(A[i].n===people.length&&A[i].love.length===people.length){uc.appendChild(el("span","chip2","🎢 "+A[i].it));cnt++}}
+ for(i=0;i<F.length;i++){if(F[i].n===people.length&&F[i].love.length===people.length){uc.appendChild(el("span","chip2","😋 "+F[i].it));cnt++}}
  if(!cnt){uc.appendChild(el("span","","Nobody agrees on everything. Time to share and take turns!"))}
  un.appendChild(uc);R.appendChild(un);
  R.appendChild(barList("🏆 Activity Hall of Fame",A,8));
  R.appendChild(barList("😋 Yum-o-meter: Food Hall of Fame",F,8));
  var bt=el("div","rcard");bt.appendChild(el("h3","","⚔️ Battle Zone: big disagreements"));var bc=0,all=A.concat(F);
  all.sort(function(a,b){return b.gap-a.gap});
- for(i=0;i<all.length&&bc<6;i++){var x=all[i];if(x.gap>=2){var loves=[],hates=[],nm;for(nm in x.sc){if(Object.prototype.hasOwnProperty.call(x.sc,nm)){if(x.sc[nm]>=3){loves.push(nm)}else if(x.sc[nm]<=2){hates.push(nm)}}}
-  var b=el("div","battle");b.appendChild(el("b","",x.it+" "));b.appendChild(document.createTextNode("🤩 "));b.appendChild(avs(loves));b.appendChild(document.createTextNode(" vs 🙅 "));b.appendChild(avs(hates));bt.appendChild(b);bc++}}
+ for(i=0;i<all.length&&bc<6;i++){var x=all[i];if(x.gap>=2){var b=el("div","battle");b.appendChild(el("b","",x.it+" "));for(p=0;p<people.length;p++){var sv=x.sc[people[p].name];if(sv){b.appendChild(av(people[p].name));b.appendChild(document.createTextNode(["","🙅","😐","😊","🤩"][sv]+" "))}}bt.appendChild(b);bc++}}
  if(!bc){bt.appendChild(el("p","","No big battles. This family agrees a lot!"))}
  R.appendChild(bt);
  var sim=el("div","rcard");sim.appendChild(el("h3","","👯 Who is most alike?"));var pairs=[],a,b2;
